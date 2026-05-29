@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.106.2",
     "framer-motion": "latest",
     "lucide-react": "latest",
     "react": "latest",
@@ -20,6 +21,7 @@
     "@types/react": "^19.2.15",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "latest",
+    "tailwind-scrollbar": "^4.0.2",
     "typescript": "latest",
     "vite": "latest"
   }

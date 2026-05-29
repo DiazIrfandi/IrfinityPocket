@@ -28,7 +28,7 @@ export const PocketModal: React.FC<Props> = ({ isOpen, onClose, onAdd }) => {
             icon: selectedIcon,
             color: selectedColor
         });
-        
+
         setName('');
         setTargetAmount('');
         onClose();
@@ -44,6 +44,9 @@ export const PocketModal: React.FC<Props> = ({ isOpen, onClose, onAdd }) => {
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95, y: 20 }}
                     className="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden max-h-[90vh] overflow-y-auto"
+                    style={{
+                        scrollbarWidth: 'none',
+                    }}
                 >
                     <div className="flex justify-between items-center p-6 border-b border-gray-100 sticky top-0 bg-white z-10">
                         <h2 className="text-xl font-semibold text-gray-800">Create New Pocket</h2>
@@ -58,9 +61,8 @@ export const PocketModal: React.FC<Props> = ({ isOpen, onClose, onAdd }) => {
                             <button
                                 type="button"
                                 onClick={() => setType('REGULAR')}
-                                className={`flex-1 py-3 px-4 rounded-xl text-sm font-medium transition-all duration-200 flex items-center justify-center gap-2 ${
-                                    type === 'REGULAR' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'
-                                }`}
+                                className={`flex-1 py-3 px-4 rounded-xl text-sm font-medium transition-all duration-200 flex items-center justify-center gap-2 ${type === 'REGULAR' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+                                    }`}
                             >
                                 <Wallet size={18} className={type === 'REGULAR' ? 'text-blue-500' : ''} />
                                 Regular Pocket
@@ -68,9 +70,8 @@ export const PocketModal: React.FC<Props> = ({ isOpen, onClose, onAdd }) => {
                             <button
                                 type="button"
                                 onClick={() => setType('SAVINGS')}
-                                className={`flex-1 py-3 px-4 rounded-xl text-sm font-medium transition-all duration-200 flex items-center justify-center gap-2 ${
-                                    type === 'SAVINGS' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'
-                                }`}
+                                className={`flex-1 py-3 px-4 rounded-xl text-sm font-medium transition-all duration-200 flex items-center justify-center gap-2 ${type === 'SAVINGS' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+                                    }`}
                             >
                                 <Target size={18} className={type === 'SAVINGS' ? 'text-emerald-500' : ''} />
                                 Savings Goal
@@ -115,9 +116,8 @@ export const PocketModal: React.FC<Props> = ({ isOpen, onClose, onAdd }) => {
                                         key={icon}
                                         type="button"
                                         onClick={() => setSelectedIcon(icon)}
-                                        className={`p-3 rounded-xl flex items-center justify-center transition-all ${
-                                            selectedIcon === icon ? 'bg-gray-900 text-white shadow-md scale-110' : 'bg-gray-50 text-gray-500 hover:bg-gray-100'
-                                        }`}
+                                        className={`p-3 rounded-xl flex items-center justify-center transition-all ${selectedIcon === icon ? 'bg-gray-900 text-white shadow-md scale-110' : 'bg-gray-50 text-gray-500 hover:bg-gray-100'
+                                            }`}
                                     >
                                         <DynamicIcon name={icon} size={20} />
                                     </button>
@@ -133,9 +133,8 @@ export const PocketModal: React.FC<Props> = ({ isOpen, onClose, onAdd }) => {
                                         key={color}
                                         type="button"
                                         onClick={() => setSelectedColor(color)}
-                                        className={`w-10 h-10 rounded-full ${color} transition-all ${
-                                            selectedColor === color ? 'ring-4 ring-offset-2 ring-gray-300 scale-110' : 'hover:scale-110'
-                                        }`}
+                                        className={`w-10 h-10 rounded-full ${color} transition-all ${selectedColor === color ? 'ring-4 ring-offset-2 ring-gray-300 scale-110' : 'hover:scale-110'
+                                            }`}
                                     />
                                 ))}
                             </div>
